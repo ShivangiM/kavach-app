@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kavach — Family Fraud Shield</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kavach shield">
+            <path d="M16 2L4 7v9c0 7 5.5 12 12 14 6.5-2 12-7 12-14V7L16 2z" fill="white" fill-opacity="0.98"/>
+            <path d="M11 16l4 4 8-8" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">Kavach</div>
+          <div class="logo-sub">Family Fraud Shield</div>
+        </div>
+      </div>
+      <div class="header-badge">● Live Demo</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-eyebrow">Protecting 900 million Indians, one family at a time</div>
+      <h1>Your family's shield against<br><span>financial fraud</span></h1>
+      <p>AI-powered real-time detection that alerts your family the moment a scam call or message targets someone you love.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">₹22,845Cr</span>
+          <span class="stat-label">Lost to fraud in 2024</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">770Cr</span>
+          <span class="stat-label">Fraud calls in 2025</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">83%</span>
+          <span class="stat-label">AI scam victims lose money</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- API Key (optional when using backend with .env) -->
+    <div class="card" id="apiKeyCard">
+      <div class="api-key-notice">
+        <span>⚠️</span>
+        <span>Enter your Anthropic API key to enable AI analysis when using the frontend only. With the backend server, set OPENAI_API_KEY or ANTHROPIC_API_KEY in <code>backend/.env</code> instead.</span>
+      </div>
+      <div class="card-label">Anthropic API Key (optional if backend has key)</div>
+      <div class="input-row">
+        <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="number">
+        <span class="tab-icon">📞</span> Number Check
+      </button>
+      <button type="button" class="tab" data-tab="message">
+        <span class="tab-icon">💬</span> Message Scan
+      </button>
+      <button type="button" class="tab" data-tab="alert">
+        <span class="tab-icon">👨‍👩‍👧</span> Family Alert
+      </button>
+    </div>
+
+    <!-- Panel: Number Check -->
+    <div class="panel active" id="panel-number">
+      <div class="card">
+        <div class="card-label">Check a suspicious number or UPI ID</div>
+        <div class="samples">
+          <button type="button" class="sample-btn" data-sample-type="number" data-sample="+91 98765 43210">Sample number</button>
+          <button type="button" class="sample-btn" data-sample-type="number" data-sample="payment-verify@okaxis">Fake UPI ID</button>
+          <button type="button" class="sample-btn" data-sample-type="number" data-sample="1800-123-4567">Toll-free number</button>
+        </div>
+        <div class="input-row">
+          <input type="text" id="numberInput" placeholder="+91 XXXXX XXXXX or UPI ID" />
+          <button type="button" class="btn" id="btnCheckNumber">🔍 Analyze</button>
+        </div>
+      </div>
+      <div class="loading" id="loading-number"><div class="spinner"></div> Analyzing across fraud databases...</div>
+      <div class="result" id="result-number"></div>
+    </div>
+
+    <!-- Panel: Message Scan -->
+    <div class="panel" id="panel-message">
+      <div class="card">
+        <div class="card-label">Paste a suspicious SMS or WhatsApp message</div>
+        <div class="samples">
+          <button type="button" class="sample-btn" data-sample-type="message" data-sample="Dear customer, your KYC is expired. Click here to update immediately or your account will be blocked: bit.ly/upd-kyc">KYC scam</button>
+          <button type="button" class="sample-btn" data-sample-type="message" data-sample="Congratulations! You have won ₹25,000 in the lucky draw. Send ₹500 processing fee to claim your prize now.">Lottery scam</button>
+          <button type="button" class="sample-btn" data-sample-type="message" data-sample="Hi, your order #4821 has been shipped. Track here: amzn-track.info/order">Fake delivery</button>
+        </div>
+        <textarea id="messageInput" placeholder="Paste the suspicious message here..."></textarea>
+        <button type="button" class="btn btn-full" id="btnScanMessage">🔍 Scan for Fraud Patterns</button>
+      </div>
+      <div class="loading" id="loading-message"><div class="spinner"></div> Running AI fraud analysis...</div>
+      <div class="result" id="result-message"></div>
+    </div>
+
+    <!-- Panel: Family Alert -->
+    <div class="panel" id="panel-alert">
+      <div class="card">
+        <div class="card-label">Who in your family needs protection?</div>
+        <div class="family-grid" id="familyGrid">
+          <div class="family-member" data-name="Amma">
+            <div class="member-avatar" style="background:rgba(245,158,11,0.15)">👩‍🦳</div>
+            <div><div class="member-name">Amma</div><div class="member-role">Mother · 64 years</div></div>
+            <div class="member-status"></div>
+          </div>
+          <div class="family-member" data-name="Baba">
+            <div class="member-avatar" style="background:rgba(59,130,246,0.15)">👴</div>
+            <div><div class="member-name">Baba</div><div class="member-role">Father · 67 years</div></div>
+            <div class="member-status"></div>
+          </div>
+          <div class="family-member" data-name="Dadi">
+            <div class="member-avatar" style="background:rgba(168,85,247,0.15)">👵</div>
+            <div><div class="member-name">Dadi</div><div class="member-role">Grandmother · 82 years</div></div>
+            <div class="member-status"></div>
+          </div>
+          <div class="family-member" data-name="Chacha">
+            <div class="member-avatar" style="background:rgba(16,185,129,0.15)">🧔</div>
+            <div><div class="member-name">Chacha</div><div class="member-role">Uncle · 58 years</div></div>
+            <div class="member-status"></div>
+          </div>
+        </div>
+        <div style="margin-top: 20px;">
+          <div class="card-label">Simulate a scam call targeting selected member</div>
+          <div class="input-row" style="margin-top: 8px;">
+            <input type="text" id="scamScenario" placeholder="e.g. KYC fraud call from fake bank officer" />
+            <button type="button" class="btn" id="btnSimulateAlert">🚨 Simulate Alert</button>
+          </div>
+        </div>
+      </div>
+      <div class="loading" id="loading-alert"><div class="spinner"></div> Generating family alert...</div>
+      <div class="result" id="result-alert"></div>
+    </div>
+
+    <section class="roadmap">
+      <div class="roadmap-title">The Vision Beyond Today</div>
+      <div class="roadmap-sub">From hackathon demo to India's largest family safety network</div>
+      <div class="phases">
+        <div class="phase-card">
+          <div class="phase-tag">Now · Hackathon</div>
+          <div class="phase-name">Demo</div>
+          <div class="phase-items">AI message analysis<br>Number risk scoring<br>Family alert preview<br>Web app</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-tag">Month 1-2</div>
+          <div class="phase-name">Android App</div>
+          <div class="phase-items">Live call monitoring<br>Real WhatsApp alerts<br>UPI transaction checks<br>Crowd-sourced DB</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-tag">Month 3-4</div>
+          <div class="phase-name">Family Network</div>
+          <div class="phase-items">Family dashboard<br>Alert history<br>Voice deepfake detection<br>₹149/mo premium</div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-tag">Month 6+</div>
+          <div class="phase-name">Bank SDK</div>
+          <div class="phase-items">B2B bank integration<br>RBI-mandate compliant<br>Insurance data API<br>₹5/account/mo</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built at hackathon · Kavach — कवच · Protecting Indian families from AI-powered fraud
+    </footer>
+  </div>
+
+  <!-- Floating Trust Button -->
+  <div class="trust-fab">
+    <button type="button" class="trust-fab-btn" id="openTrustModal">🤔 Should I trust this?</button>
+  </div>
+
+  <!-- Trust Modal -->
+  <div class="modal-overlay" id="trustModal">
+    <div class="trust-modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Should I trust this?</div>
+      <div class="modal-sub">
+        Paste anything — a number, message, UPI ID, or describe a call you received.
+        Get a verdict in <span>under 5 seconds</span>. Built for the moment you're not sure.
+      </div>
+      <div class="trust-input-area">
+        <textarea id="trustInput" placeholder="e.g. Someone called saying they're from SBI and my account will be blocked unless I share my OTP...&#10;&#10;or paste a number, message, or UPI ID..."></textarea>
+        <div class="trust-input-hints">
+          <span class="hint-chip" data-trust-sample="Got a call from 08046801234 saying I won 2 lakh lottery, need to pay 500 to claim">Lottery call</span>
+          <span class="hint-chip" data-trust-sample="WhatsApp: Your Aadhaar has been used for illegal activity. Call 9876543210 immediately to avoid arrest.">Aadhaar threat</span>
+          <span class="hint-chip" data-trust-sample="UPI ID refund-process@ybl asking me to send 1 rupee to receive 10000 cashback refund">Fake refund UPI</span>
+          <span class="hint-chip" data-trust-sample="Bank manager called, said suspicious activity on account, asked me to transfer funds to a safe account he will give">Safe account scam</span>
+        </div>
+      </div>
+      <button type="button" class="trust-btn" id="trustBtn">🛡️ Get Verdict Now</button>
+      <div class="modal-close-link" id="closeTrustModal">Close</div>
+      <div id="trustResult"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

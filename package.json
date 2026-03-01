@@ -1,0 +1,16 @@
+{
+  "name": "kavach-app",
+  "version": "1.0.0",
+  "description": "Kavach — Family Fraud Shield. Frontend + Backend structure.",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "backend": "node backend/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "type": "module"
+}
