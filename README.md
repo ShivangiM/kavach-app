@@ -1,6 +1,6 @@
 # Kavach — Family Fraud Shield
 
-AI-powered fraud detection for Indian families: number check, message scan, family alerts, and “Should I trust this?” verdicts.
+AI-powered fraud detection for families: number check, message scan, family alerts, and “Should I trust this?” verdicts.
 
 ## Project structure
 
