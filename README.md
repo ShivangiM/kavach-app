@@ -55,13 +55,23 @@ kavach-app/
    npm start
    ```
 
-4. Open **http://localhost:3000**. You do **not** need to enter the API key in the browser; the backend uses the key from `.env`. The server uses **OpenAI** if `OPENAI_API_KEY` is set, otherwise **Anthropic**.
+4. Open **http://localhost:3000** (or the port you set in `backend/.env` as `PORT`, e.g. **http://localhost:8080**). You do **not** need to enter the API key in the browser; the backend uses the key from `.env`. The server uses **OpenAI** if `OPENAI_API_KEY` is set, otherwise **Anthropic**.
 
 ### Option 2: Frontend only (no backend)
 
 - Open `frontend/index.html` in a browser (or use any static server for `frontend/`).
 - Enter your **Anthropic API key** in the page. Requests go directly from the browser to Anthropic.
 - For production, prefer Option 1 so the key stays on the server.
+
+## Chrome extension
+
+A browser extension lets you **check selected text** on any webpage with Kavach (right‑click → “Check with Kavach” or use the toolbar popup).
+
+1. **Start the Kavach backend** (e.g. `npm start`, often on port 8080).
+2. **Load the extension:** Open Chrome → **chrome://extensions** → turn on **Developer mode** → **Load unpacked** → select the **`kavach-extension`** folder.
+3. Set **Backend URL** in the extension popup (e.g. `http://localhost:8080`), then select text on any page and click **Check selection** or right‑click → **Check with Kavach**.
+
+See **`kavach-extension/README.md`** for detailed steps and troubleshooting.
 
 ## Backend API (for your own clients or extensions)
 

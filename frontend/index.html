@@ -73,6 +73,7 @@
     <div class="panel active" id="panel-number">
       <div class="card">
         <div class="card-label">Check a suspicious number or UPI ID</div>
+        <p class="samples-intro">We've baked in real-world scam examples so you can see the agent in action immediately.</p>
         <div class="samples">
           <button type="button" class="sample-btn" data-sample-type="number" data-sample="+91 98765 43210">Sample number</button>
           <button type="button" class="sample-btn" data-sample-type="number" data-sample="payment-verify@okaxis">Fake UPI ID</button>
@@ -83,7 +84,7 @@
           <button type="button" class="btn" id="btnCheckNumber">🔍 Analyze</button>
         </div>
       </div>
-      <div class="loading" id="loading-number"><div class="spinner"></div> Analyzing across fraud databases...</div>
+      <div class="loading" id="loading-number"><div class="spinner"></div> Checking against fraud patterns…</div>
       <div class="result" id="result-number"></div>
     </div>
 
@@ -91,6 +92,7 @@
     <div class="panel" id="panel-message">
       <div class="card">
         <div class="card-label">Paste a suspicious SMS or WhatsApp message</div>
+        <p class="samples-intro">We've baked in real-world scam examples so you can see the agent in action immediately.</p>
         <div class="samples">
           <button type="button" class="sample-btn" data-sample-type="message" data-sample="Dear customer, your KYC is expired. Click here to update immediately or your account will be blocked: bit.ly/upd-kyc">KYC scam</button>
           <button type="button" class="sample-btn" data-sample-type="message" data-sample="Congratulations! You have won ₹25,000 in the lucky draw. Send ₹500 processing fee to claim your prize now.">Lottery scam</button>
@@ -99,7 +101,7 @@
         <textarea id="messageInput" placeholder="Paste the suspicious message here..."></textarea>
         <button type="button" class="btn btn-full" id="btnScanMessage">🔍 Scan for Fraud Patterns</button>
       </div>
-      <div class="loading" id="loading-message"><div class="spinner"></div> Running AI fraud analysis...</div>
+      <div class="loading" id="loading-message"><div class="spinner"></div> Checking against fraud patterns…</div>
       <div class="result" id="result-message"></div>
     </div>
 
@@ -137,7 +139,7 @@
           </div>
         </div>
       </div>
-      <div class="loading" id="loading-alert"><div class="spinner"></div> Generating family alert...</div>
+      <div class="loading" id="loading-alert"><div class="spinner"></div> Building your guardian alert…</div>
       <div class="result" id="result-alert"></div>
     </div>
 

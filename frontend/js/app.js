@@ -13,6 +13,9 @@ import {
 
 const TAB_NAMES = ['number', 'message', 'alert'];
 
+/** Shown when API fails — avoid raw error text in UI. */
+const FRIENDLY_ERROR_MSG = "Analysis couldn't complete. Try again or use a sample.";
+
 /** True when backend has OPENAI_API_KEY or ANTHROPIC_API_KEY (set after fetching /api/config). */
 let hasBackendKey = false;
 
@@ -52,8 +55,8 @@ function riskBannerHtml(level, icon, verdict, subtitle, score, extra = '') {
   `;
 }
 
-function errorBanner(message) {
-  return `<div class="risk-banner medium"><div class="risk-icon">⚠️</div><div><div class="risk-title">Analysis Failed</div><div class="risk-subtitle">${message}</div></div></div>`;
+function errorBanner() {
+  return `<div class="risk-banner medium"><div class="risk-icon">⚠️</div><div><div class="risk-title">Analysis Failed</div><div class="risk-subtitle">${FRIENDLY_ERROR_MSG}</div></div></div>`;
 }
 
 // ---- Tabs ----
@@ -130,7 +133,7 @@ async function onCheckNumber() {
         </div>`
     );
   } catch (e) {
-    showResult('number', errorBanner(e.message));
+    showResult('number', errorBanner());
   }
   showLoading('number', false);
 }
@@ -183,7 +186,7 @@ async function onScanMessage() {
         </div>`
     );
   } catch (e) {
-    showResult('message', errorBanner(e.message));
+    showResult('message', errorBanner());
   }
   showLoading('message', false);
 }
@@ -249,7 +252,7 @@ async function onSimulateAlert() {
     `
     );
   } catch (e) {
-    showResult('alert', errorBanner(e.message));
+    showResult('alert', errorBanner());
   }
   showLoading('alert', false);
 }
@@ -331,9 +334,7 @@ async function onGetTrustVerdict() {
     `;
   } catch (e) {
     document.getElementById('trustResult').innerHTML = `
-      <div style="padding:16px;background:var(--surface2);border-radius:10px;color:var(--text-dim);font-size:13px;margin-top:16px">
-        Analysis failed: ${e.message}
-      </div>`;
+      <div class="error-result-box">${FRIENDLY_ERROR_MSG}</div>`;
   }
 
   if (btn) {

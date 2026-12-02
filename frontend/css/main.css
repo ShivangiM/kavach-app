@@ -734,6 +734,12 @@ footer {
 }
 
 .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.samples-intro {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
 .sample-btn {
   background: var(--surface2);
   border: 1px solid var(--border);
@@ -746,3 +752,28 @@ footer {
   font-family: 'Inter', sans-serif;
 }
 .sample-btn:hover { border-color: var(--border-bright); color: var(--text); }
+
+.error-result-box {
+  padding: 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-mid);
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .tabs { flex-wrap: wrap; padding: 6px; }
+  .tab { min-height: 44px; font-size: 12px; padding: 12px 10px; }
+  .trust-fab { bottom: 20px; right: 16px; left: 16px; align-items: stretch; }
+  .trust-fab-btn { justify-content: center; }
+  .hero { padding: 40px 0 32px; }
+  .hero h1 { font-size: 28px; }
+  .hero-stats { flex-wrap: wrap; gap: 24px; justify-content: center; }
+  .card { padding: 20px; }
+  .input-row { flex-direction: column; }
+  .input-row .btn { width: 100%; }
+}

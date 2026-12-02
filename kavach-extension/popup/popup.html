@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <span class="logo">🛡️</span>
+      <h1>Kavach</h1>
+      <p class="sub">Check with Shield</p>
+    </div>
+  <div class="section">
+    <label for="apiBase">Backend URL</label>
+    <input type="text" id="apiBase" placeholder="http://localhost:8080" value="http://localhost:8080">
+  </div>
+  <div class="section">
+    <label>Selected text</label>
+    <p id="selectedText" class="muted">Select text on the page, then click "Check selection" or use the right‑click menu.</p>
+  </div>
+  <button type="button" id="checkBtn" class="btn">🔍 Check selection</button>
+  <div id="result" class="result"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
