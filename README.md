@@ -1,96 +1,113 @@
 # Kavach — Family Fraud Shield
 
-AI-powered fraud detection for families: number check, message scan, family alerts, and “Should I trust this?” verdicts.
+Kavach helps families spot financial scams in suspicious phone numbers, UPI IDs, and messages. It can also generate family alerts and a quick “Should I trust this?” verdict.
+
+> **Project note:** Vibe-coded in March 2026.
+
+## Screenshots
+
+### Home and number check
+
+![Kavach home screen with the number check form](docs/screenshots/kavach-home.png)
+
+### Example number check result
+
+![Example fraud risk result for a suspicious UPI ID](docs/screenshots/number-check-result.png)
+
+## Run locally
+
+### Requirements
+
+- Node.js 18 or newer
+- npm
+- An OpenAI API key or Anthropic API key to run AI-powered checks
+
+### 1. Install dependencies
+
+Run these commands from the repository root:
+
+```bash
+npm install
+```
+
+### 2. Configure an AI provider
+
+Create your local environment file:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+If `backend/.env` already exists, edit it instead of copying over it.
+
+Open `backend/.env` and add **one** provider key:
+
+```env
+OPENAI_API_KEY=your-openai-api-key
+```
+
+Or use Anthropic:
+
+```env
+ANTHROPIC_API_KEY=your-anthropic-api-key
+```
+
+The backend uses OpenAI if both keys are set. Keep your key in `backend/.env`; do not put it in frontend code or commit it to Git. Make sure the key is active and its provider account can make API requests.
+
+### 3. Start the app
+
+```bash
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000). Keep the terminal running while you use the app. The server prints which provider it detected when it starts.
+
+If port 3000 is already in use, start the app on port 3001 instead:
+
+```bash
+PORT=3001 npm start
+```
+
+Then open [http://localhost:3001](http://localhost:3001).
+
+### 4. Try a check
+
+Choose **Number Check**, **Message Scan**, or **Family Alert**. Use one of the sample buttons or enter your own example, then run the check. AI-powered actions require a configured API key and a working connection to its provider.
+
+## Features
+
+- **Number Check:** assess a phone number or UPI ID for fraud signals.
+- **Message Scan:** inspect suspicious SMS or WhatsApp text.
+- **Family Alert:** preview a guardian notification for a selected family member.
+- **Trust Check:** get a direct verdict on a suspicious situation.
+- **Chrome extension:** check selected text on a webpage with Kavach. See [`kavach-extension/README.md`](kavach-extension/README.md) for setup.
 
 ## Project structure
 
-```
-kavach-app/
-├── frontend/           # Static web app
-│   ├── index.html      # Single page shell
-│   ├── css/
-│   │   └── main.css    # All styles
-│   └── js/
-│       ├── config.js   # API base URL, feature flags
-│       ├── api.js      # Backend / Anthropic API layer
-│       └── app.js      # Tabs, samples, modals, event handlers
-├── backend/            # Node + Express server
-│   ├── server.js       # Serves frontend + /api/* routes
-│   ├── .env.example   # Copy to .env and add OPENAI_API_KEY and/or ANTHROPIC_API_KEY
-│   ├── .env            # Your secrets (git-ignored)
-│   ├── lib/
-│   │   ├── claude.js   # Anthropic client
-│   │   └── llm.js      # Unified adapter (OpenAI or Anthropic)
-│   └── routes/
-│       ├── analyze.js  # POST /api/analyze-number
-│       ├── scan.js     # POST /api/scan-message
-│       ├── alert.js    # POST /api/simulate-alert
-│       └── trust.js    # POST /api/trust-verdict
-├── package.json
-└── README.md
+```text
+frontend/             Static web app (HTML, CSS, and JavaScript)
+backend/              Express server and AI-backed API routes
+kavach-extension/     Chrome extension
+docs/screenshots/     README screenshots
 ```
 
-## Run the app
+## Backend API
 
-### Option 1: With backend (recommended)
-
-1. **Install dependencies** (from repo root):
-
-   ```bash
-   cd kavach-app && npm install
-   ```
-
-2. **Set your API key** (use one or both; if both are set, OpenAI is used):
-
-   ```bash
-   cp backend/.env.example backend/.env
-   # Edit backend/.env and set:
-   #   OPENAI_API_KEY=sk-...        # for OpenAI (e.g. GPT-4o-mini)
-   #   ANTHROPIC_API_KEY=sk-ant-... # for Anthropic (Claude)
-   ```
-
-3. **Start the server**:
-
-   ```bash
-   npm start
-   ```
-
-4. Open **http://localhost:3000** (or the port you set in `backend/.env` as `PORT`, e.g. **http://localhost:8080**). You do **not** need to enter the API key in the browser; the backend uses the key from `.env`. The server uses **OpenAI** if `OPENAI_API_KEY` is set, otherwise **Anthropic**.
-
-### Option 2: Frontend only (no backend)
-
-- Open `frontend/index.html` in a browser (or use any static server for `frontend/`).
-- Enter your **Anthropic API key** in the page. Requests go directly from the browser to Anthropic.
-- For production, prefer Option 1 so the key stays on the server.
-
-## Chrome extension
-
-A browser extension lets you **check selected text** on any webpage with Kavach (right‑click → “Check with Kavach” or use the toolbar popup).
-
-1. **Start the Kavach backend** (e.g. `npm start`, often on port 8080).
-2. **Load the extension:** Open Chrome → **chrome://extensions** → turn on **Developer mode** → **Load unpacked** → select the **`kavach-extension`** folder.
-3. Set **Backend URL** in the extension popup (e.g. `http://localhost:8080`), then select text on any page and click **Check selection** or right‑click → **Check with Kavach**.
-
-See **`kavach-extension/README.md`** for detailed steps and troubleshooting.
-
-## Backend API (for your own clients or extensions)
-
-All endpoints expect `Content-Type: application/json` and return JSON.
+All endpoints accept JSON and return JSON.
 
 | Method | Path | Body | Description |
-|--------|------|------|-------------|
-| POST | `/api/analyze-number` | `{ "number": "string" }` | Fraud risk for phone/UPI ID |
-| POST | `/api/scan-message` | `{ "message": "string" }` | Fraud patterns in a message |
-| POST | `/api/simulate-alert` | `{ "memberName": "string", "scenario": "string" }` | Guardian alert payload |
-| POST | `/api/trust-verdict` | `{ "input": "string" }` | “Should I trust this?” verdict |
-
-Add auth, rate limits, logging, or a DB in `backend/` and in the route handlers as needed.
+|---|---|---|---|
+| `POST` | `/api/analyze-number` | `{ "number": "string" }` | Analyze a phone number or UPI ID |
+| `POST` | `/api/scan-message` | `{ "message": "string" }` | Scan a message for fraud patterns |
+| `POST` | `/api/simulate-alert` | `{ "memberName": "string", "scenario": "string" }` | Generate a guardian alert |
+| `POST` | `/api/trust-verdict` | `{ "input": "string" }` | Return a “Should I trust this?” verdict |
 
 ## Tech stack
 
-- **Frontend:** Vanilla HTML/CSS/JS (ES modules), no build step.
-- **Backend:** Node 18+, Express, `dotenv`. AI via **OpenAI** (optional) or **Anthropic** (Claude); set `OPENAI_API_KEY` and/or `ANTHROPIC_API_KEY` in `backend/.env`.
+- **Frontend:** Vanilla HTML, CSS, and JavaScript; no build step.
+- **Backend:** Node.js, Express, and `dotenv`.
+- **AI providers:** OpenAI or Anthropic.
 
 ## License
 
-Use as you like for the hackathon / project.
+This project is licensed under the MIT License. See [`LICENSE`](LICENSE) for the full text.
